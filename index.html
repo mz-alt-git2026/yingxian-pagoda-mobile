@@ -7,10 +7,10 @@
   <meta name="description" content="应县木塔 · 一木千年：仰望塔身，绕塔一周，读懂一座辽代木塔。">
   <title>应县木塔 · 一木千年</title>
   <link rel="icon" href="./seal.svg">
-  <link rel="preload" as="image" href="./environment/atmosphere.png">
-  <link rel="preload" as="image" href="./environment/night-sky.png">
-  <script type="module" crossorigin src="./assets/index--S206Kfq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B48DL5Kv.css">
+  <link rel="preload" as="image" href="./environment/atmosphere.webp">
+  <link rel="preload" as="image" href="./environment/night-sky.webp">
+  <script type="module" crossorigin src="./assets/index-NoqJfMaA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CALVCsOo.css">
 </head>
 <body>
   <main id="app">
@@ -25,8 +25,8 @@
     <canvas id="world" role="img" aria-label="应县木塔三维模型：镜头自下而上仰望正面塔身，再自上而下绕塔一周回到正面"></canvas>
 
     <div id="forest" aria-hidden="true">
-      <img class="pine pine-left" src="./environment/pine.png" alt="">
-      <img class="pine pine-right" src="./environment/pine.png" alt="">
+      <img class="pine pine-left" src="./environment/pine.webp" alt="">
+      <img class="pine pine-right" src="./environment/pine.webp" alt="">
     </div>
 
     <header class="hud">
@@ -90,7 +90,7 @@
                 <p class="story-index">壹</p>
                 <h2 class="story-title">一座塔的来历</h2>
                 <figure class="story-figure">
-                  <a class="figure-link" href="./content/yingxian-photo.jpg" target="_blank" rel="noopener" aria-label="查看应县木塔实景大图">
+                  <a class="figure-link" aria-haspopup="dialog" href="./content/yingxian-photo.jpg" aria-label="查看应县木塔实景大图">
                     <img src="./content/yingxian-photo.jpg" width="1280" height="1920" loading="lazy" decoding="async" alt="应县木塔实景照片：八角五层六檐的木塔立于寺院中，前方有山门、石狮和游人">
                     <span class="figure-zoom" aria-hidden="true">点击看大图</span>
                   </a>
@@ -104,7 +104,7 @@
                 <p class="story-index">贰</p>
                 <h2 class="story-title">明五暗四，实为九层</h2>
                 <figure class="story-figure">
-                  <a class="figure-link" href="./content/yingxian-levels.jpg" target="_blank" rel="noopener" aria-label="查看明五暗四结构示意图大图">
+                  <a class="figure-link" aria-haspopup="dialog" href="./content/yingxian-levels.jpg" aria-label="查看明五暗四结构示意图大图">
                     <img src="./content/yingxian-levels.jpg" width="1280" height="1706" loading="lazy" decoding="async" alt="应县木塔明五暗四结构示意图：标注通高67.31米、外观五层六檐、内部四个暗层，以及塔刹和铺作层等构件">
                     <span class="figure-zoom" aria-hidden="true">点击看大图</span>
                   </a>
@@ -118,7 +118,7 @@
                 <p class="story-index">叁</p>
                 <h2 class="story-title">五十四种斗栱</h2>
                 <figure class="story-figure">
-                  <a class="figure-link" href="./content/yingxian-national-geographic.jpg" target="_blank" rel="noopener" aria-label="查看应县木塔立面结构图大图">
+                  <a class="figure-link" aria-haspopup="dialog" href="./content/yingxian-national-geographic.jpg" aria-label="查看应县木塔立面结构图大图">
                     <img src="./content/yingxian-national-geographic.jpg" width="1280" height="2424" loading="lazy" decoding="async" alt="应县木塔立面结构图：标注塔刹、屋顶、平座、斗栱和各层柱网，说明斗栱共54种形制">
                     <span class="figure-zoom" aria-hidden="true">点击看大图</span>
                   </a>
@@ -132,7 +132,7 @@
                 <p class="story-index">肆</p>
                 <h2 class="story-title">塔内乾坤</h2>
                 <figure class="story-figure">
-                  <a class="figure-link" href="./content/yingxian-interior.jpg" target="_blank" rel="noopener" aria-label="查看木塔剖面图大图">
+                  <a class="figure-link" aria-haspopup="dialog" href="./content/yingxian-interior.jpg" aria-label="查看木塔剖面图大图">
                     <img src="./content/yingxian-interior.jpg" width="1280" height="2424" loading="lazy" decoding="async" alt="应县木塔剖面图：显示明层与暗层、各层佛像与菩萨像，以及底层释迦牟尼坐像和双层台基">
                     <span class="figure-zoom" aria-hidden="true">点击看大图</span>
                   </a>
@@ -185,5 +185,14 @@
     </div>
 
   </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="查看大图">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">&times;</button>
+    <figure class="lightbox-figure">
+      <img class="lightbox-image" id="lightbox-image" decoding="async" alt="">
+      <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+    </figure>
+  </dialog>
+
 </body>
 </html>
