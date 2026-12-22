@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071817">
+  <meta name="description" content="应县木塔 · 一木千年：仰望塔身，绕塔一周，读懂一座辽代木塔。">
+  <title>应县木塔 · 一木千年</title>
+  <link rel="icon" href="./seal.svg">
+  <link rel="preload" as="image" href="./environment/atmosphere.png">
+  <link rel="preload" as="image" href="./environment/night-sky.png">
+  <script type="module" crossorigin src="./assets/index--S206Kfq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B48DL5Kv.css">
+</head>
+<body>
+  <main id="app">
+
+    <div id="backdrop" aria-hidden="true">
+      <div class="bg-image" id="bg-image"></div>
+      <div class="bg-sky" id="bg-sky"></div>
+      <div class="bg-glow"></div>
+      <div class="bg-vignette"></div>
+    </div>
+
+    <canvas id="world" role="img" aria-label="应县木塔三维模型：镜头自下而上仰望正面塔身，再自上而下绕塔一周回到正面"></canvas>
+
+    <div id="forest" aria-hidden="true">
+      <img class="pine pine-left" src="./environment/pine.png" alt="">
+      <img class="pine pine-right" src="./environment/pine.png" alt="">
+    </div>
+
+    <header class="hud">
+      <div class="brand">
+        <svg viewBox="0 0 44 68" aria-hidden="true">
+          <path d="M22 2v6m-4 2h8m-10 3h12M8 19l14-6 14 6-3 2H11ZM8 29l14-5 14 5-3 2H11ZM6 39l16-5 16 5-3 2H9ZM4 49l18-5 18 5-4 2H8ZM1 59l21-5 21 5-4 2H5ZM8 65h28M14 21v4m16-4v4M12 31v4m20-4v4M11 41v4m22-4v4M10 51v4m24-4v4M11 61v4m22-4v4"/>
+        </svg>
+        <span class="brand-name">应县木塔<small>一木千年</small></span>
+      </div>
+      <button id="skip" class="hud-btn" type="button" aria-label="跳过动画，直接查看文字介绍">跳过</button>
+    </header>
+
+    <div class="progress" aria-hidden="true"><i id="progress-bar"></i></div>
+
+    <ol class="steps" aria-label="动画进度">
+      <li class="active">仰观</li>
+      <li>绕塔</li>
+      <li>千年</li>
+    </ol>
+
+    <section id="intro" class="intro" aria-label="应县木塔图文介绍" aria-hidden="true">
+      <div class="sheet" id="sheet">
+        <div class="sheet-handle" id="sheet-handle">
+          <span class="grabber" aria-hidden="true"></span>
+          <span class="handle-hint" aria-hidden="true">图说木塔</span>
+          <button class="sheet-collapse" id="collapse" type="button" aria-label="上滑展开图说木塔" aria-controls="sheet-scroll" aria-expanded="false">
+            <span>上滑展开</span>
+            <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5 6 1.5l5 5"/></svg>
+          </button>
+        </div>
+        <div class="sheet-scroll" id="sheet-scroll" inert>
+          <div class="intro-inner">
+            <p class="eyebrow reveal" style="--d:.52s">佛宫寺释迦塔 · 山西应县</p>
+            <h1 class="title reveal" style="--d:.60s">
+              <span class="title-main">应县木塔</span>
+              <span class="title-sub">一木千年</span>
+            </h1>
+            <p class="lede reveal" style="--d:.70s">
+              在山西应县，一座木塔立于天地之间。<br>
+              近千年，以木承木，层层相托。
+            </p>
+            <dl class="facts reveal" style="--d:.80s">
+              <div><dt>1056</dt><dd>清宁二年始建</dd></div>
+              <div><dt>67.31<small>米</small></dt><dd>通高</dd></div>
+              <div><dt>五层六檐</dt><dd>明五暗四</dd></div>
+              <div><dt>54<small>种</small></dt><dd>斗栱形制</dd></div>
+            </dl>
+            <p class="history reveal" style="--d:.90s">
+              <span><b>1056</b> 始建</span><i></i>
+              <span><b>1933</b> 测绘</span><i></i>
+              <span><b>今天</b> 守护</span>
+            </p>
+            <p class="scroll-cue reveal" style="--d:.98s" aria-hidden="true">
+              <span>继续下滑，阅读图文</span>
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5"/></svg>
+            </p>
+
+            <div class="stories">
+
+              <article class="story">
+                <p class="story-index">壹</p>
+                <h2 class="story-title">一座塔的来历</h2>
+                <figure class="story-figure">
+                  <a class="figure-link" href="./content/yingxian-photo.jpg" target="_blank" rel="noopener" aria-label="查看应县木塔实景大图">
+                    <img src="./content/yingxian-photo.jpg" width="1280" height="1920" loading="lazy" decoding="async" alt="应县木塔实景照片：八角五层六檐的木塔立于寺院中，前方有山门、石狮和游人">
+                    <span class="figure-zoom" aria-hidden="true">点击看大图</span>
+                  </a>
+                  <figcaption>应县佛宫寺释迦塔实景。图片由用户提供。</figcaption>
+                </figure>
+                <p>佛宫寺释迦塔位于山西省朔州市应县城西北的佛宫寺内，俗称“应县木塔”。它建于辽清宁二年（1056年），是中国乃至世界现存最古老、最高大的木结构楼阁式建筑之一。</p>
+                <p>塔身平面呈八角形，外观五层六檐，第一层为重檐，其上各层为单檐，总高 67.31 米。1933 年，中国营造学社曾对木塔进行考察测绘，让这座木构建筑进入现代建筑史的研究视野。</p>
+              </article>
+
+              <article class="story">
+                <p class="story-index">贰</p>
+                <h2 class="story-title">明五暗四，实为九层</h2>
+                <figure class="story-figure">
+                  <a class="figure-link" href="./content/yingxian-levels.jpg" target="_blank" rel="noopener" aria-label="查看明五暗四结构示意图大图">
+                    <img src="./content/yingxian-levels.jpg" width="1280" height="1706" loading="lazy" decoding="async" alt="应县木塔明五暗四结构示意图：标注通高67.31米、外观五层六檐、内部四个暗层，以及塔刹和铺作层等构件">
+                    <span class="figure-zoom" aria-hidden="true">点击看大图</span>
+                  </a>
+                  <figcaption>“明五暗四”九层木塔示意图。图：@薄荷芽不齐；木塔模型图截取自《华夏地理·深入应县木塔》。</figcaption>
+                </figure>
+                <p>从外面看，木塔只有五层；但二至五层的平坐层下各藏着一层暗层，四个暗层加上五个明层，合为九层。明层供人礼佛、远眺，暗层则满布斜撑、梁枋和短柱，是木塔藏在内部的“筋骨”。</p>
+                <p>柱网层、铺作层和平坐层层层相叠。塔刹由宝珠、宝盖、相轮、覆钵、仰莲等组成，并以铁链与塔顶相连，既是大木作的一部分，也是天际线上醒目的收束。</p>
+              </article>
+
+              <article class="story">
+                <p class="story-index">叁</p>
+                <h2 class="story-title">五十四种斗栱</h2>
+                <figure class="story-figure">
+                  <a class="figure-link" href="./content/yingxian-national-geographic.jpg" target="_blank" rel="noopener" aria-label="查看应县木塔立面结构图大图">
+                    <img src="./content/yingxian-national-geographic.jpg" width="1280" height="2424" loading="lazy" decoding="async" alt="应县木塔立面结构图：标注塔刹、屋顶、平座、斗栱和各层柱网，说明斗栱共54种形制">
+                    <span class="figure-zoom" aria-hidden="true">点击看大图</span>
+                  </a>
+                  <figcaption>木塔结构图解。资料来源：林洙；绘图：任超（《华夏地理》）。斗栱分布于全塔各层，共计 54 种形制。</figcaption>
+                </figure>
+                <p>木塔以榫卯相接，不施一钉。全塔斗栱共有 54 种形制，承上启下，把屋檐、柱网和梁架连成整体；在风力或地震作用下，节点的微小变形又能消耗能量。</p>
+                <p>塔内外两圈立柱构成八角形套筒结构，外槽供人活动，内槽供奉佛像。各层外柱立在下层外柱的梁架之上，并向塔心收进半个柱径；这种“收分”让塔身上小下大，更显轻盈，也更稳固。</p>
+              </article>
+
+              <article class="story">
+                <p class="story-index">肆</p>
+                <h2 class="story-title">塔内乾坤</h2>
+                <figure class="story-figure">
+                  <a class="figure-link" href="./content/yingxian-interior.jpg" target="_blank" rel="noopener" aria-label="查看木塔剖面图大图">
+                    <img src="./content/yingxian-interior.jpg" width="1280" height="2424" loading="lazy" decoding="async" alt="应县木塔剖面图：显示明层与暗层、各层佛像与菩萨像，以及底层释迦牟尼坐像和双层台基">
+                    <span class="figure-zoom" aria-hidden="true">点击看大图</span>
+                  </a>
+                  <figcaption>木塔剖面与内里乾坤：五个明层、四个暗层及塑像分布。图片由用户提供，资料来源见图内标注。</figcaption>
+                </figure>
+                <p>从底层高大的释迦牟尼坐像起，塔内各明层都有塑像：二层为释迦牟尼佛及二胁侍、文殊菩萨、普贤菩萨；三层为四方佛；四层为释迦牟尼佛、阿难、迦叶、文殊菩萨、普贤菩萨；五层为毗卢舍那佛与八大菩萨。</p>
+                <p>底层柱身包在厚厚的砖土墙中，内槽与外槽形成双层套筒；砖石双层台基总高 4.4 米，下层方形，上层随塔身呈八角形。加上副阶廊柱一周，底层直径达到 30.27 米，把整座木塔稳稳托住。</p>
+              </article>
+
+              <article class="story">
+                <p class="story-index">伍</p>
+                <h2 class="story-title">近千年之后</h2>
+                <p>近千年的风雨、多次地震与战火，木塔依然立在原地。四道暗层中的水平锚箍、层层相扣的斗栱与套筒式柱网，共同托住了这座木构高塔。</p>
+                <p>今天，对木塔的研究、监测与保护仍在继续。看见它的结构，也看见它的脆弱；了解它，才是守护的开始。</p>
+              </article>
+
+            </div>
+
+            <p class="note">
+              数字科普重建 · 依据公开资料与建筑照片制作，非文物测绘模型。图片素材由用户提供，图示作者与出处见各图说明。
+            </p>
+            <div class="sheet-actions">
+              <button class="collapse-bottom" id="collapse-bottom" type="button">收起卡片，自由旋转木塔</button>
+              <button class="replay" id="replay" type="button">
+                重新仰望 <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="sheet-dock" id="sheet-dock" type="button" aria-label="上滑展开图说木塔" aria-controls="sheet-scroll" aria-expanded="false">
+        <span class="grabber" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <div class="explore-hint" id="explore-hint" aria-hidden="true">
+      <span>单指旋转</span><i></i><span>双指缩放</span>
+    </div>
+
+    <div id="loading" role="status" aria-live="polite">
+      <span class="loading-seal">塔</span>
+      <p>正在构筑木塔 <b id="load-percent">0%</b></p>
+      <div class="loading-track"><i id="load-bar"></i></div>
+      <p class="loading-hint">木纹与光影正在就位</p>
+    </div>
+
+    <div id="fatal" role="alert" hidden>
+      <p>三维模型未能载入</p>
+      <button id="retry" type="button">重新载入</button>
+    </div>
+
+  </main>
+</body>
+</html>
